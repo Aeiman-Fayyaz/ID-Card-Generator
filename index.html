@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ID Card Form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#898AC4',
+                        'secondary': '#A2AADB',
+                        'background': '#FFF2E0'
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body class="bg-background min-h-screen py-8 px-4">
+    <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden">
+        <div class="md:flex">
+            <!-- Form Section -->
+            <div class="md:w-1/2 p-8 bg-primary text-white">
+                <h1 class="text-2xl font-bold mb-6 text-center">Fill Form for ID Card</h1>
+
+                <form id="idForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Full Name</label>
+                        <input type="text" id="fullName" placeholder="Enter your Full Name"
+                            class="w-full px-4 py-2 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-secondary">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Father's Name</label>
+                        <input type="text" id="fatherName" placeholder="Enter your Father Name"
+                            class="w-full px-4 py-2 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-secondary">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Course</label>
+                        <input type="text" id="course" placeholder="Enter your Course"
+                            class="w-full px-4 py-2 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-secondary">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Contact Number</label>
+                        <input type="tel" id="contactNo" placeholder="Contact no"
+                            class="w-full px-4 py-2 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-secondary">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Upload Photo</label>
+                        <div class="flex items-center justify-center w-full">
+                            <label
+                                class="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed rounded-lg cursor-pointer bg-secondary hover:bg-secondary/80">
+                                <div class="flex flex-col items-center justify-center pt-5 pb-6">
+                                    <svg class="w-8 h-8 mb-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                        fill="none" viewBox="0 0 20 16">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                            stroke-width="2"
+                                            d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2" />
+                                    </svg>
+                                    <p class="mb-2 text-sm"><span class="font-semibold">Click to upload</span> or drag
+                                        and drop</p>
+                                </div>
+                                <input type="file" id="pic" class="hidden" />
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="pt-4">
+                        <button type="submit" id="uploadBtn"
+                            class="w-full bg-secondary hover:bg-secondary/90 text-white font-bold py-2 px-4 rounded-lg transition duration-200">
+                            Generate ID Card
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <!-- ID Card Display -->
+            <div id="idCard" class="hidden p-6 bg-white text-black">
+                <h2 class="text-xl font-bold mb-4">Your ID Card</h2>
+                <img id="idPhoto" src="" alt="Uploaded Photo" class="w-32 h-32 object-cover border rounded-full" />
+                <div class="flex items-center gap-6">
+                    <div>
+                        <p><strong>Full Name:</strong> <span id="displayFullName"></span></p>
+                        <p><strong>Father's Name:</strong> <span id="displayFatherName"></span></p>
+                        <p><strong>Course:</strong> <span id="displayCourse"></span></p>
+                        <p><strong>Contact:</strong> <span id="displayContact"></span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
